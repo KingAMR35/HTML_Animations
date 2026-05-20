@@ -1,0 +1,490 @@
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0a192f 0%, #0b3452 25%, #005f7f 50%, #00b2a0 75%, #00ffca 100%);
+  background-size: 400% 400%;
+  animation: back_Move 12s ease-in-out infinite;
+
+}
+
+.background::before, .background::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: blur(1px);
+}
+
+.background::before {
+  background: radial-gradient(circle at 20% 70%, rgba(0, 255, 202, 0.08), transparent 40%);
+  animation: back_wave 16s ease-in-out infinite;
+}
+
+.background::after {
+  background: radial-gradient(circle at 80% 20%, rgba(255, 215, 90, 0.1), transparent 45%);
+  animation: back_wave 14s ease-in-out infinite;
+}
+
+@keyframes back_Move {
+  0% { 
+    background-position: 0% 50%; 
+    }
+  50% { 
+    background-position: 100% 50%; 
+    }
+  100% { 
+    background-position: 0% 50%; 
+    }
+}
+
+@keyframes back_wave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(6px, -4px, 0) rotate(0.5deg);
+    opacity: 0.95;
+  }
+}
+.h1 {
+    position: absolute;
+    font-size: 50px;
+    left: 31%;
+    animation: h1 4s ease-out forwards;
+}
+
+@keyframes h1 {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.95) ;
+    }
+    20%{
+        color: rgb(172, 172, 255);
+    }
+    30% {
+        color: aqua;
+    }
+    40% {
+        color: aquamarine;
+    }
+    50% {
+        color: chartreuse;
+    }
+    100% {
+        color: rgb(128, 255, 128);
+        opacity: 1;
+        transform: translateY(10px) scale(1) ;
+    }
+}
+.firework {
+    position: absolute;
+}
+.explosion {
+    position: absolute;
+    left: -2px;
+    bottom: 0;
+    width: 4px;
+    height: 80px;
+    transform-origin: 50% 100%;
+    overflow: hidden;
+}
+
+.explosion:nth-child(1){
+    transform: rotate(0deg) translateY(-15px);
+}
+.explosion:nth-child(2){
+    transform: rotate(30deg) translateY(-15px);
+}
+.explosion:nth-child(3){
+    transform: rotate(60deg) translateY(-15px);
+}
+.explosion:nth-child(4){
+    transform: rotate(90deg) translateY(-15px);
+}
+.explosion:nth-child(5){
+    transform: rotate(120deg) translateY(-15px);
+}
+.explosion:nth-child(6){
+    transform: rotate(150deg) translateY(-15px);
+}
+.explosion:nth-child(7){
+    transform: rotate(180deg) translateY(-15px);
+}
+.explosion:nth-child(8){
+    transform: rotate(210deg) translateY(-15px);
+}
+.explosion:nth-child(9){
+    transform: rotate(240deg) translateY(-15px);
+}
+.explosion:nth-child(10){
+    transform: rotate(270deg) translateY(-15px);
+}
+.explosion:nth-child(11){
+    transform: rotate(300deg) translateY(-15px);
+}
+.explosion:nth-child(12){
+    transform: rotate(330deg) translateY(-15px);
+}
+
+.explosion::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 40px;
+}
+
+@keyframes explosion {
+    0% {
+        top: 100%;
+        background-color: rgb(255, 255, 166);
+    }
+    33% {
+        top: -50%;
+        background-color: rgb(255, 255, 0);
+    }   
+    70%{
+        background-color: rgb(255, 72, 0);
+    }
+    100% {
+        top: -50%;
+    }
+}
+@keyframes explosion2 {
+    0% {
+        top: 100%;
+        background-color: red;
+    }
+    33% {
+        top: -50%;
+        background-color: blue;
+    }   
+    70%{
+        background-color: blueviolet;
+    }
+    100% {
+        top: -50%;
+    }
+}
+@keyframes explosion3 {
+    0% {
+        top: 100%;
+        background-color: rgb(255, 145, 0);
+    }
+    33% {
+        top: -50%;
+        background-color: rgb(30, 255, 0);
+    }   
+    70%{
+        background-color: rgb(109, 255, 174);
+    }
+    100% {
+        top: -50%;
+    }
+}
+
+#firework1 {
+    left: 85%;
+    top: 20%;
+    transform: scale(2)
+}
+#firework1 .explosion::before {
+    animation: explosion 2s 1s ease-in-out infinite;
+}
+
+#firework2 {
+    position: absolute;
+    left: 15%;
+    top: 20%;
+    transform: scale(2)
+}
+#firework2 .explosion::before {
+    animation: explosion2 2s 1s ease-in-out infinite;
+}
+#firework3 {
+    position: absolute;
+    left: 50%;
+    top: 25%;
+    transform: scale(2)
+}
+#firework3 .explosion::before {
+    animation: explosion3 2s .3s ease-in-out infinite;
+
+}
+
+.birthday-cake {
+    position: relative;
+    top: 80%;
+    left: 52%;
+    scale: 1.1;
+}
+
+.holder {
+    position: absolute;
+    width: 350px;
+    height: 20px;
+    border-radius: 100px;
+    background-color: #212f3c;
+    left: -140px;
+    top: 10px;
+}
+.holder::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 150px;
+    background-color: #cacfd2;
+    left: 130px;
+    top: 20px;
+}
+
+.holder::after {
+    content: '';
+    position: absolute;
+    background-color: transparent;
+    width: 100px;
+    height: 135px;
+    border-radius: 30px 30px 0 0;
+    left: 65px;
+    top: 20px;
+    box-shadow: 125px 0 transparent;
+}
+.shadow {
+    position: absolute;
+    width: 350px;
+    height: 20px;
+    border-radius: 50%;
+    top: 170px;
+    left: -135px;
+    background-color: rgba(0,0,0,0.095);
+    z-index: 1;
+}
+.shadow::before {
+    content: '';
+    position: absolute;
+    background-color: #cacfd2;
+    width: 150px;
+    height: 20px;
+    border-radius: 20px;
+    top: -10px;
+    left: 96px;
+}
+.cake {
+    position: absolute;
+    overflow: hidden;
+    width: 275px;
+    height: 140px;
+    background-color: #fad7a0;
+    top: -130px;
+    left: -101px;
+    border-radius: 30px 30px 0 0;
+}
+.cake:before {
+    content: '';
+    position: absolute;
+    background-color: #935116;
+    width: 275px;
+    height: 15px;
+    top: 75px;
+    box-shadow: 0 30px #935116;
+}
+.cake:after{
+    content: '';
+    position: absolute;
+    background-color: #573612;
+    width: 275px;
+    height: 40px;
+    box-shadow: inset 0 10px rgba(0,0,0,0.07);
+}
+.chocolate {
+    position: absolute;
+    background-color: #573612;
+    width: 25px;
+    height: 45px;
+    top: 25px;
+    left: 0;
+    z-index: 2;
+    border-radius: 50px;
+    box-shadow: 25px 2px #fad7a0, 50px -10px #573612, 75px -5px #fad7a0, 
+    100px 3px #573612, 125px 0 #fad7a0, 150px -5px #573612, 175px 3px #fad7a0, 
+    200px -5px #573612, 225px -10px #fad7a0, 250px 4px #573612;
+}
+.candle {
+    position: absolute;
+    width: 15px;
+    height: 70px;
+    background-color: white;
+    top: -200px;
+    left: 30px;
+    box-shadow: inset 0 -10px #e74c3c;
+}
+.candle:before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #e74c3c;
+    top: 10px;
+    box-shadow: 0 25px #e74c3c;
+}
+.candle:after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 15px;
+    background-color: black;
+    top: -15px;
+    left: 6px; 
+}
+.flame {
+    position: absolute;
+    background-color: #f4d03f;
+    opacity: 0.9;
+    box-shadow: inset 0 -5px 5px #d35400, 5px -5px 20px #fbffa3;
+    background-color: #f4d03f;
+    width: 20px;
+    height: 30px;
+    top: -240px;
+    border-radius: 50%;
+    left: 26.5px;
+    animation: flame 0.5s infinite;
+}
+@keyframes flame {
+    from, to {transform: scale(1,1);}
+    25% {transform: scale(0.9,1.1);}
+    50% {transform: scale(1.1,0.9);}
+    75% {transform: scale(0.95, 1.05);}
+}
+
+.confetti {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+}
+
+.confetti:nth-child(1n)  { 
+    left: 10%;
+    top: 10%; 
+    background-color: #8500f1;
+    box-shadow: 0 0 4px rgb(170, 23, 23);
+    animation: confetti 6s .1s linear infinite;
+    }
+.confetti:nth-child(2n)  { 
+    left: 25%; 
+    top: 7%;
+    background-color: #ff0000;
+    box-shadow: 0 0 4px rgba(22, 20, 20, 0.8);
+    animation: confetti 6s .3s linear infinite;
+    }
+.confetti:nth-child(3n)  { 
+    left: 2%;
+    top: -10%; 
+    background-color: #00d9ff;
+    box-shadow: 0 0 4px rgba(22, 20, 20, 0.8);
+    animation: confetti 7s 2s linear infinite;
+    }
+.confetti:nth-child(4n)  { 
+    left: 70%;
+    top: 2%; 
+    background-color: #73ff0056;
+    box-shadow: 0 0 4px rgb(229, 255, 0);
+    animation: confetti 6s 2ms linear infinite;
+    }
+.confetti:nth-child(5n)  { 
+    left: 46%; 
+    top: -10%; 
+    background-color: #002fffa9;
+    box-shadow: 0 0 4px rgb(208, 255, 0);
+    animation: confetti 4s 2s linear infinite;
+    }
+.confetti:nth-child(6n)  { 
+    left: 70%;
+    top: 25%; 
+    background-color: #7e008360;
+    box-shadow: 0 0 4px rgba(255, 0, 0, 0.8);
+    animation: confetti 6s 4ms linear infinite;
+    }
+.confetti:nth-child(7n)  { 
+    left: 50%; 
+    top: -10%; 
+    background-color: #00eeff;
+    box-shadow: 0 0 4px rgb(0, 255, 21);
+    animation: confetti 5s 2s linear infinite;
+    }
+.confetti:nth-child(8n)  { 
+    left: 59%; 
+    top: 18%; 
+    background-color: #00ffc88e;
+    box-shadow: 0 0 4px rgb(255, 238, 0);
+    animation: confetti 6s 10ms linear infinite;
+    }
+.confetti:nth-child(9n)  { 
+    left: 67%; 
+    top: -10%; 
+    background-color: #ff0000;
+    box-shadow: 0 0 4px rgb(251, 255, 0);
+    animation: confetti 6s 2s linear infinite;
+    }
+.confetti:nth-child(10n)  { 
+    left: 50%; 
+    top: -10%; 
+    background-color: #b7e8ff;
+    box-shadow: 0 0 4px rgb(36, 0, 94);
+    animation: confetti 7s 2s linear infinite;
+    }
+.confetti:nth-child(11n)  { 
+    left: 34%; 
+    top: 17%; 
+    background-color: #b3ff00a2;
+    box-shadow: 0 0 4px rgb(255, 0, 0);
+    animation: confetti 8s linear infinite;
+    }
+.confetti:nth-child(12n)  { 
+    left: 13%; 
+    top: -10%;
+    background-color: #000f66; 
+    box-shadow: 0 0 4px rgb(0, 217, 255);
+    animation: confetti 6s 2s linear infinite;
+    }
+.confetti:nth-child(13n)  { 
+    left: 91%; 
+    top: 19%; 
+    background-color: #b109a3a1;
+    box-shadow: 0 0 4px rgb(47, 0, 255);
+    animation: confetti 6s 3ms linear infinite;
+    }
+.confetti:nth-child(14n)  { 
+    left: 81%; 
+    top: -10%; 
+    background-color: #ff8800;
+    box-shadow: 0 0 4px rgb(68, 0, 255);
+    animation: confetti 6s 2s linear infinite;
+    }
+.confetti:nth-child(15n)  { 
+    left: 73%; 
+    top: 18%; 
+    background-color: #0099ff;
+    box-shadow: 0 0 4px rgba(204, 0, 255, 0.8);
+    animation: confetti 6s linear infinite;
+    }
+
+
+@keyframes confetti {
+    0% {
+        transform: translate(50%, 10px);
+    }
+    100% {
+        transform: translate(50%, 1800px);
+    }
+}
